@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <meta name="theme-color" content="#1C1D20">
-<!-- Google tag (gtag.js) -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JORDANOFFF — Optical Photography</title>
+  <meta name="description" content="JORDANOFFF — 100% optical photography built on natural light, patience, and real locations across Europe, Asia, and the Middle East." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="theme-color" content="#1C1D20" />
+
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8MXV4L6BH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -10,11 +16,6 @@
     gtag('js', new Date());
     gtag('config', 'G-V8MXV4L6BH');
   </script>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JORDANOFFF — Optical Photography</title>
-  <meta name="description" content="JORDANOFFF — 100% optical photography built on natural light, patience, and real locations across Europe, Asia, and the Middle East." />
 
   <!-- Google Fonts: Courier Prime, Libre Baskerville, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -581,7 +582,7 @@
     }
 
     /* ==========================================================================
-       9. SECTION 4 — CONNECT (STYLIZED WORLD MAP + CLEAN FORMSUBMIT)
+       9. SECTION 4 — CONNECT (STYLIZED WORLD MAP + WEB3FORMS)
        ========================================================================== */
     .connect-wrapper {
       max-width: 1040px;
@@ -1146,7 +1147,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 4 — CONNECT (STYLIZED WORLD MAP + CLEAN FORMSUBMIT)
+         SECTION 4 — CONNECT (STYLIZED WORLD MAP + WEB3FORMS)
          ====================================================================== -->
     <section id="view-connect" class="view-section" aria-labelledby="heading-connect">
       <div class="connect-wrapper">
@@ -1257,12 +1258,13 @@
             </div>
           </div>
 
-          <!-- Right Column: FormSubmit Contact Form (Hidden Email) -->
+          <!-- Right Column: Web3Forms Contact Form (Hidden Email) -->
           <div class="connect-form-card">
-            <form id="connectForm" action="https://formsubmit.co/ztjmedia@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="New Inquiry — jordanofff.com" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_template" value="table" />
+            <form id="connectForm" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="9980984b-7596-4fd7-80f8-8dd575588e5e" />
+              <input type="hidden" name="subject" value="New Inquiry — jordanofff.com" />
+              <input type="hidden" name="from_name" value="jordanofff.com" />
+              <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
               <div class="form-group">
                 <span class="form-label">Inquiry Type <span>(required)</span></span>
@@ -1805,7 +1807,7 @@
       });
 
       /* ----------------------------------------------------------------------
-         8. CONNECT FORM AJAX SUBMISSION (FORMSUBMIT -> ztjmedia@gmail.com)
+         8. CONNECT FORM AJAX SUBMISSION (WEB3FORMS)
          ---------------------------------------------------------------------- */
       const connectForm = document.getElementById("connectForm");
       const submitBtn = document.getElementById("submitBtn");
@@ -1819,21 +1821,22 @@
 
         try {
           const fd = new FormData(connectForm);
-          const res = await fetch("https://formsubmit.co/ajax/ztjmedia@gmail.com", {
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { Accept: "application/json" },
             body: fd
           });
-          if (res.ok) {
+          const data = await res.json();
+          if (res.ok && data.success) {
             formStatus.textContent = "Thank you — your message has been sent.";
             formStatus.classList.add("visible");
             connectForm.reset();
           } else {
-            formStatus.textContent = "Unable to send right now. Please try again shortly.";
+            formStatus.textContent = data.message || "Unable to send right now. Please try again shortly.";
             formStatus.classList.add("visible");
           }
         } catch (err) {
-          formStatus.textContent = "Message queued. Please ensure you are online and try again.";
+          formStatus.textContent = "Unable to connect. Please check your internet connection and try again.";
           formStatus.classList.add("visible");
         } finally {
           submitBtn.disabled = false;
