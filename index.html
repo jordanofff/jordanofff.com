@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="theme-color" content="#1C1D20">
+<!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8MXV4L6BH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V8MXV4L6BH');
+  </script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JORDANOFFF — Optical Photography</title>
+  <meta name="description" content="JORDANOFFF — 100% optical photography built on natural light, patience, and real locations across Europe, Asia, and the Middle East." />
+
+  <!-- Google Fonts: Courier Prime, Libre Baskerville, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — MATTE DARK CHARCOAL (#1C1D20) & LIGHT GALLERY (#F8F8F7)
+       ========================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --bg: #1C1D20;
+      --surface: #242529;
+      --surface-hover: #2C2E34;
+      --text: #EDEDED;
+      --text-muted: #9EA3AB;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #A7CBE3;
+      --accent-hover: #BEDAEF;
+      --accent-ink: #16181B;
+      --accent-soft: rgba(167, 203, 227, 0.14);
+      --header-bg: rgba(28, 29, 32, 0.9);
+      --overlay-bg: rgba(24, 25, 28, 0.985);
+      --lightbox-bg: rgba(20, 21, 24, 0.975);
+      --map-land: #2E3037;
+      --map-land-stroke: #3F424D;
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.56);
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F8F8F7;
+      --surface: #FFFFFF;
+      --surface-hover: #F0F0EE;
+      --text: #18191C;
+      --text-muted: #666B73;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --accent: #7EB2D6;
+      --accent-hover: #679FC5;
+      --accent-ink: #141619;
+      --accent-soft: rgba(126, 178, 214, 0.16);
+      --header-bg: rgba(248, 248, 247, 0.92);
+      --overlay-bg: rgba(248, 248, 247, 0.985);
+      --lightbox-bg: rgba(22, 23, 26, 0.965);
+      --map-land: #E3E4E8;
+      --map-land-stroke: #CECFD6;
+      --shadow-modal: 0 20px 56px rgba(24, 25, 28, 0.16);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. STICKY TOP HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 72px;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: 0 36px;
+      }
+    }
+
+    .brand-wordmark {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: none;
+      border: none;
+      padding: 8px 0;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity var(--transition);
+    }
+
+    .brand-wordmark:hover {
+      opacity: 0.72;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .header-actions {
+        gap: 10px;
+      }
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface);
+      border-color: var(--border);
+    }
+
+    .menu-trigger {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       4. FULL-SCREEN OVERLAY NAVIGATION
+       ========================================================================== */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--overlay-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 20px 44px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 230ms ease;
+    }
+
+    @media (min-width: 768px) {
+      .menu-overlay {
+        padding: 0 36px 52px;
+      }
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-header {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .overlay-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: auto 0;
+    }
+
+    .overlay-nav-btn {
+      background: none;
+      border: none;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: clamp(28px, 5vw, 40px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 16px;
+      cursor: pointer;
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    .overlay-nav-btn:hover {
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .overlay-nav-btn.active {
+      color: var(--accent);
+    }
+
+    .overlay-footer {
+      display: flex;
+      justify-content: center;
+    }
+
+    .overlay-ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .overlay-ig-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    /* ==========================================================================
+       5. MAIN VIEW CONTAINER
+       ========================================================================== */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 16px 88px;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        padding: 44px 36px 112px;
+      }
+    }
+
+    .view-section {
+      display: none;
+      animation: viewFade 240ms ease forwards;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: clamp(24px, 3.2vw, 30px);
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    /* ==========================================================================
+       6. SECTION 1 — PLACES (24 VERTICAL 4:5 FRAMES: 3x8 DESKTOP / 2x12 MOBILE)
+       ========================================================================== */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .places-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .place-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .place-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--transition);
+    }
+
+    .place-tile:hover img {
+      transform: scale(1.028);
+      opacity: 0.92;
+    }
+
+    /* ==========================================================================
+       7. SECTION 2 — CLIENTS (BORDERLESS MUSEUM EMBLEM WALL + 4:5 GRID)
+       ========================================================================== */
+    .emblem-wall {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 20px;
+      align-items: center;
+      justify-items: center;
+      padding: 12px 0 56px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .emblem-wall {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .emblem-wall {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 44px 24px;
+        padding: 20px 0 68px;
+      }
+    }
+
+    .emblem-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 6px;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.92;
+      transition: color var(--transition), opacity var(--transition), transform var(--transition);
+    }
+
+    .emblem-btn:hover {
+      color: var(--accent);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .emblem-btn svg {
+      height: 44px;
+      width: auto;
+      max-width: 168px;
+      display: block;
+    }
+
+    .clients-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 680px;
+      margin: 0 auto;
+      gap: 64px;
+    }
+
+    @media (min-width: 768px) {
+      .clients-grid {
+        gap: 84px;
+      }
+    }
+
+    .client-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      scroll-margin-top: 104px;
+      padding: 8px;
+      margin: -8px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      transition: border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .client-card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .client-media {
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .client-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--transition);
+    }
+
+    .client-card:hover .client-media img {
+      transform: scale(1.028);
+      opacity: 0.92;
+    }
+
+    .client-caption {
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 6px;
+      transition: color var(--transition);
+    }
+
+    .client-card:hover .client-caption {
+      color: var(--accent);
+    }
+
+    .client-editorial-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. SECTION 3 — ABOUT (EXACT ALPHA 4.15 EDITORIAL TEXT + 4:5 PORTRAIT)
+       ========================================================================== */
+    .about-wrapper {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 60px;
+      }
+    }
+
+    .about-title {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: clamp(28px, 4.4vw, 36px);
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .about-prose {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 1.06rem;
+      line-height: 1.85;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .metric-lbl {
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .about-portrait {
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .about-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       9. SECTION 4 — CONNECT (STYLIZED WORLD MAP + CLEAN FORMSUBMIT)
+       ========================================================================== */
+    .connect-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 860px) {
+      .connect-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+    }
+
+    .world-map-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .world-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(0.75); opacity: 0.8; }
+      75% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .map-label {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--text);
+    }
+
+    .map-label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .connect-form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .connect-form-card {
+        padding: 36px 34px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .form-label span {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .radio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .radio-pill-label {
+      cursor: pointer;
+    }
+
+    .radio-pill-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-pill-text {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .radio-pill-label:hover .radio-pill-text {
+      border-color: var(--accent);
+    }
+
+    .radio-pill-input:checked + .radio-pill-text {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .radio-pill-input:focus-visible + .radio-pill-text {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 128px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 20px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 2px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12.5px;
+      color: var(--accent);
+      display: none;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    .connect-ig-strip {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .connect-ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .connect-ig-link:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       10. CLEAN FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 24px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .footer-ig {
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-ig:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       11. LIGHTBOX MODAL (PLACES — 92vw x 85vh) & CASE STUDY MODAL (CLIENTS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--lightbox-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lb-stage {
+      max-width: 92vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lb-img {
+      max-width: 92vw;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .lb-caption {
+      width: 100%;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: #EDEDED;
+    }
+
+    .lb-title {
+      font-weight: 600;
+    }
+
+    .lb-location {
+      color: #9EA3AB;
+      margin-left: 6px;
+    }
+
+    .lb-counter {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #A7CBE3;
+    }
+
+    .modal-icon-btn {
+      position: fixed;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(36, 37, 41, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #EDEDED;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 105;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .modal-icon-btn:hover {
+      border-color: #A7CBE3;
+      background-color: #2C2E34;
+    }
+
+    .btn-close { top: 18px; right: 20px; }
+    .btn-prev { top: 50%; left: 16px; transform: translateY(-50%); }
+    .btn-next { top: 50%; right: 16px; transform: translateY(-50%); }
+
+    /* Case Study Modal Dialog */
+    .case-modal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      max-width: 860px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: var(--shadow-modal);
+    }
+
+    @media (min-width: 740px) {
+      .case-modal-box {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .case-modal-media {
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface-hover);
+      overflow: hidden;
+    }
+
+    .case-modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .case-modal-content {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) {
+      .case-modal-content {
+        padding: 40px 36px;
+      }
+    }
+
+    .case-modal-brand {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .case-modal-category {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .case-modal-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-wordmark" data-nav="places" aria-label="JORDANOFFF Home">
+        JORDANOFFF
+      </button>
+
+      <div class="header-actions">
+        <!-- Minimalist Instagram Icon -->
+        <a href="https://www.instagram.com/jordanofff/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram @jordanofff" title="@jordanofff">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Clean Two-Line '=' Menu Icon -->
+        <button type="button" class="icon-btn menu-trigger" id="openMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FULL-SCREEN NAVIGATION OVERLAY
+       ======================================================================== -->
+  <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="overlay-header">
+      <button type="button" class="brand-wordmark" data-nav="places">JORDANOFFF</button>
+      <button type="button" class="icon-btn" id="closeMenuBtn" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="overlay-nav" aria-label="Site sections">
+      <button type="button" class="overlay-nav-btn active" data-nav="places">Places</button>
+      <button type="button" class="overlay-nav-btn" data-nav="clients">Clients</button>
+      <button type="button" class="overlay-nav-btn" data-nav="about">About</button>
+      <button type="button" class="overlay-nav-btn" data-nav="connect">Connect</button>
+    </nav>
+
+    <div class="overlay-footer">
+      <a href="https://www.instagram.com/jordanofff/" target="_blank" rel="noopener" class="overlay-ig-link">
+        <span>@jordanofff &#8599;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT — 4 SECTIONS
+       ======================================================================== -->
+  <main>
+
+    <!-- ======================================================================
+         SECTION 1 — PLACES (DEFAULT HOMEPAGE — 24 VERTICAL 4:5 FRAMES)
+         ====================================================================== -->
+    <section id="view-places" class="view-section active" aria-label="Places">
+      <div class="places-grid" id="placesGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — CLIENTS (MUSEUM EMBLEM WALL + 17 BRANDS 4:5 GRID)
+         ====================================================================== -->
+    <section id="view-clients" class="view-section" aria-labelledby="heading-clients">
+      <h1 class="section-heading" id="heading-clients">Clients</h1>
+      <div class="emblem-wall" id="emblemWall" aria-label="Client brand emblems"></div>
+      <div class="clients-grid" id="clientsGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3 — ABOUT (EXACT ALPHA 4.15 BIO + 4:5 PORTRAIT SLOT)
+         ====================================================================== -->
+    <section id="view-about" class="view-section" aria-labelledby="heading-about">
+      <div class="about-wrapper">
+        <div class="about-grid">
+          <div>
+            <h1 class="about-title" id="heading-about">About Jordanofff</h1>
+            <div class="about-prose">
+              <p>
+                I am Jordanofff, a photographer based in Bulgaria. I create optical photography built on natural light, patience, and real locations &mdash; spanning architectural cityscapes, dramatic golden-hour horizons, and tactile outdoor product stories across Europe, Asia, and the Middle East. Every photograph in this archive is captured strictly in-camera with zero generative AI.
+              </p>
+              <p>
+                Every frame is anchored in real reflections, raw textures, and honest atmosphere that speak louder than studio tricks.
+              </p>
+            </div>
+
+            <div class="about-metrics">
+              <div>
+                <div class="metric-val">30+</div>
+                <div class="metric-lbl">Brand Collaborations</div>
+              </div>
+              <div>
+                <div class="metric-val">1,000+</div>
+                <div class="metric-lbl">Published Frames</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-portrait">
+            <img src="./images/about/01.webp" alt="Jordanofff photographing in natural light" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x1000/242529/A7CBE3?text=JORDANOFFF';" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — CONNECT (STYLIZED WORLD MAP + CLEAN FORMSUBMIT)
+         ====================================================================== -->
+    <section id="view-connect" class="view-section" aria-labelledby="heading-connect">
+      <div class="connect-wrapper">
+        <h1 class="section-heading" id="heading-connect">Connect</h1>
+
+        <div class="connect-grid">
+          <!-- Left Column: Geographically Accurate Stylized World Map with Pin on Bulgaria -->
+          <div class="world-map-card" aria-label="Stylized world map with pin on Bulgaria">
+            <svg class="world-map-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="bulgariaGlow" cx="55.5%" cy="44.8%" r="36%">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+                  <stop offset="60%" stop-color="var(--accent)" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="400" height="500" fill="url(#bulgariaGlow)" />
+
+              <!-- Subtle Graticule Lines -->
+              <g stroke="var(--border)" stroke-width="0.7" opacity="0.65">
+                <line x1="66" y1="0" x2="66" y2="500" />
+                <line x1="133" y1="0" x2="133" y2="500" />
+                <line x1="200" y1="0" x2="200" y2="500" />
+                <line x1="266" y1="0" x2="266" y2="500" />
+                <line x1="333" y1="0" x2="333" y2="500" />
+                <line x1="0" y1="90" x2="400" y2="90" />
+                <line x1="0" y1="170" x2="400" y2="170" />
+                <line x1="0" y1="250" x2="400" y2="250" stroke-dasharray="3 3" />
+                <line x1="0" y1="330" x2="400" y2="330" />
+                <line x1="0" y1="410" x2="400" y2="410" />
+              </g>
+
+              <!-- Geographically Accurate Stylized Continents -->
+              <g fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Greenland -->
+                <path d="M132 104 L152 96 L166 104 L158 124 L144 134 L132 124 Z" />
+                <!-- Iceland -->
+                <path d="M167 148 L175 146 L176 152 L168 153 Z" />
+                <!-- North & Central America -->
+                <path d="M12 146 L34 136 L58 140 L84 134 L112 138 L124 152 L114 166 L122 178 L112 192 L98 202 L92 218 L95 229 L89 231 L85 218 L73 218 L66 228 L76 244 L88 254 L94 261 L87 264 L75 252 L60 236 L53 216 L59 228 L55 230 L48 214 L42 188 L30 168 L14 162 Z" />
+                <!-- Caribbean -->
+                <path d="M89 239 L103 241 L102 245 L88 243 Z" />
+                <path d="M106 245 L114 245 L113 249 L105 248 Z" />
+                <!-- South America -->
+                <path d="M96 263 L114 263 L132 276 L146 296 L142 322 L128 348 L116 376 L108 394 L101 392 L102 368 L98 336 L92 302 L91 278 Z" />
+                <!-- UK & Ireland -->
+                <path d="M180 175 L186 168 L189 178 L186 186 L179 186 Z" />
+                <path d="M174 179 L178 177 L178 184 L174 184 Z" />
+                <!-- Scandinavia -->
+                <path d="M196 166 L204 146 L218 136 L228 140 L226 154 L232 166 L222 172 L214 166 L208 174 L199 174 Z" />
+                <!-- Continental Europe (Iberian, Italian & Balkan Peninsulas) -->
+                <path d="M180 218 L181 206 L190 196 L196 184 L212 178 L230 176 L238 188 L236 204 L230 214 L226 224 L222 228 L218 222 L214 216 L212 226 L208 226 L204 216 L197 216 L190 222 L181 222 Z" />
+                <!-- Sicily & Crete -->
+                <path d="M204 224 L208 224 L207 229 L203 228 Z" />
+                <path d="M219 231 L225 231 L224 234 L218 234 Z" />
+                <!-- Africa -->
+                <path d="M178 232 L202 230 L222 236 L234 252 L246 266 L242 284 L232 308 L222 336 L210 356 L199 356 L194 332 L190 304 L184 282 L168 276 L162 260 L166 242 Z" />
+                <!-- Madagascar -->
+                <path d="M245 318 L251 315 L250 336 L243 336 Z" />
+                <!-- Arabian Peninsula -->
+                <path d="M234 234 L252 234 L264 250 L256 264 L242 262 L234 246 Z" />
+                <!-- Asia, India & Southeast Asia -->
+                <path d="M232 166 L248 144 L286 134 L334 138 L378 148 L388 158 L372 172 L362 184 L350 182 L348 198 L338 214 L326 226 L316 236 L318 252 L312 256 L306 242 L298 234 L290 254 L283 254 L276 234 L264 236 L252 234 L234 234 L230 218 L236 204 L238 188 Z" />
+                <!-- Sri Lanka -->
+                <path d="M291 258 L295 258 L294 264 L290 263 Z" />
+                <!-- Japan -->
+                <path d="M358 194 L365 186 L367 198 L361 208 L355 212 Z" />
+                <!-- Indonesia & Philippines -->
+                <path d="M332 234 L338 234 L339 248 L333 248 Z" />
+                <path d="M304 260 L316 270 L313 274 L301 264 Z" />
+                <path d="M318 276 L334 278 L333 282 L317 280 Z" />
+                <path d="M324 258 L336 258 L336 270 L324 270 Z" />
+                <path d="M342 264 L356 266 L355 276 L341 274 Z" />
+                <!-- Australia & New Zealand -->
+                <path d="M326 302 L348 296 L368 304 L374 324 L362 342 L344 342 L334 334 L322 332 L320 316 Z" />
+                <path d="M380 350 L387 346 L385 358 L378 360 Z" />
+                <path d="M374 362 L381 359 L379 370 L372 371 Z" />
+              </g>
+
+              <!-- Subtle Arched Route Lines Radiating from Bulgaria (222, 214) -->
+              <g stroke="var(--accent)" stroke-width="0.9" stroke-opacity="0.4" stroke-dasharray="2.5 3.5" fill="none">
+                <path d="M222 214 Q 202 204 182 216" />
+                <path d="M222 214 Q 206 184 198 162" />
+                <path d="M222 214 Q 242 224 256 246" />
+                <path d="M222 214 Q 272 218 312 252" />
+              </g>
+
+              <!-- Matte Cream Baby Blue Pin on Bulgaria (222, 214) -->
+              <g transform="translate(222, 214)">
+                <ellipse cx="0" cy="3" rx="10" ry="3.2" fill="var(--text)" fill-opacity="0.18" />
+                <circle class="pin-pulse" cx="0" cy="0" r="13" stroke="var(--accent)" stroke-width="1.4" fill="var(--accent-soft)" />
+                <circle cx="0" cy="0" r="3.2" fill="var(--accent)" />
+                <path
+                  d="M0 -3 C-9 -14.5 -16 -22 -16 -31 C-16 -39.8 -8.8 -47 0 -47 C8.8 -47 16 -39.8 16 -31 C16 -22 9 -14.5 0 -3 Z"
+                  fill="var(--accent)"
+                  stroke="var(--bg)"
+                  stroke-width="2.1"
+                />
+                <circle cx="0" cy="-31" r="5.2" fill="var(--bg)" />
+              </g>
+            </svg>
+
+            <!-- Clean Single Label: Bulgaria -->
+            <div class="map-label">
+              <span class="map-label-dot" aria-hidden="true"></span>
+              <span>Bulgaria</span>
+            </div>
+          </div>
+
+          <!-- Right Column: FormSubmit Contact Form (Hidden Email) -->
+          <div class="connect-form-card">
+            <form id="connectForm" action="https://formsubmit.co/ztjmedia@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New Inquiry — jordanofff.com" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+
+              <div class="form-group">
+                <span class="form-label">Inquiry Type <span>(required)</span></span>
+                <div class="radio-pills" role="radiogroup" aria-label="Inquiry Type">
+                  <label class="radio-pill-label">
+                    <input type="radio" class="radio-pill-input" name="inquiry_type" value="Commercial / Brand Collaboration" checked required />
+                    <span class="radio-pill-text">Commercial / Brand Collaboration</span>
+                  </label>
+                  <label class="radio-pill-label">
+                    <input type="radio" class="radio-pill-input" name="inquiry_type" value="General" required />
+                    <span class="radio-pill-text">General</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="senderName">Name <span>(required)</span></label>
+                <input class="form-control" type="text" id="senderName" name="name" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="senderEmail">Email <span>(required)</span></label>
+                <input class="form-control" type="email" id="senderEmail" name="email" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="senderMessage">Message <span>(required)</span></label>
+                <textarea class="form-control" id="senderMessage" name="message" rows="5" required></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+              <p class="form-status" id="formStatus" role="status"></p>
+            </form>
+
+            <div class="connect-ig-strip">
+              <a href="https://www.instagram.com/jordanofff/" target="_blank" rel="noopener" class="connect-ig-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram &mdash; @jordanofff &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       CLEAN FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <span>&copy; 2026 JORDANOFFF &middot; 100% Optical Photography</span>
+    <a href="https://www.instagram.com/jordanofff/" target="_blank" rel="noopener" class="footer-ig">@jordanofff &#8599;</a>
+  </footer>
+
+  <!-- ========================================================================
+       PLACES LIGHTBOX MODAL (92vw x 85vh)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button type="button" class="modal-icon-btn btn-close" id="lbClose" aria-label="Close lightbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="modal-icon-btn btn-prev" id="lbPrev" aria-label="Previous photo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="lb-stage">
+      <img id="lbImg" class="lb-img" src="" alt="" />
+      <div class="lb-caption">
+        <div>
+          <span class="lb-title" id="lbTitle"></span>
+          <span class="lb-location" id="lbLoc"></span>
+        </div>
+        <div class="lb-counter" id="lbCounter">01 / 24</div>
+      </div>
+    </div>
+
+    <button type="button" class="modal-icon-btn btn-next" id="lbNext" aria-label="Next photo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       CLIENTS CASE STUDY MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-label="Client Case Study">
+    <button type="button" class="modal-icon-btn btn-close" id="csClose" aria-label="Close case study">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="case-modal-box">
+      <div class="case-modal-media">
+        <img id="csImg" src="" alt="" />
+      </div>
+      <div class="case-modal-content">
+        <div class="case-modal-category" id="csCategory"></div>
+        <h3 class="case-modal-brand" id="csBrand"></h3>
+        <p class="case-modal-desc" id="csDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PRODUCTION JAVASCRIPT — BETA 1.0
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. PLACES — EXACT 24 CURATED 4:5 FRAMES IN STRICT ORDER
+         ---------------------------------------------------------------------- */
+      const PLACES = [
+        { src: "./images/places/01.webp", title: "Burj Khalifa at Night", location: "Dubai, UAE" },
+        { src: "./images/places/02.webp", title: "Etihad Towers Skyline", location: "Abu Dhabi, UAE" },
+        { src: "./images/places/03.webp", title: "Arabian Desert Dunes", location: "UAE" },
+        { src: "./images/places/04.webp", title: "Burj Al Arab at Sunset", location: "Dubai, UAE" },
+        { src: "./images/places/05.webp", title: "Palm Silhouette at Dusk", location: "Phuket, Thailand" },
+        { src: "./images/places/06.webp", title: "Golden Swell at Sunset", location: "Paralia Orfinio, Greece" },
+        { src: "./images/places/07.webp", title: "Longtail Boat on Emerald Water", location: "Phuket, Thailand" },
+        { src: "./images/places/08.webp", title: "Khao Phing Kan", location: "Phang Nga Bay, Thailand" },
+        { src: "./images/places/09.webp", title: "Chania Lighthouse at Twilight", location: "Crete, Greece" },
+        { src: "./images/places/10.webp", title: "Cycladic Bell Tower", location: "Santorini, Greece" },
+        { src: "./images/places/11.webp", title: "Lake Como & Wooden Runabout", location: "Como, Italy" },
+        { src: "./images/places/12.webp", title: "Bel\u00e9m Tower", location: "Lisbon, Portugal" },
+        { src: "./images/places/13.webp", title: "Historic Tram 28", location: "Lisbon, Portugal" },
+        { src: "./images/places/14.webp", title: "Atlantic Cliffs at S\u00edtio da Nazar\u00e9", location: "Nazar\u00e9, Portugal" },
+        { src: "./images/places/15.webp", title: "Bryggen Waterfront", location: "Bergen, Norway" },
+        { src: "./images/places/16.webp", title: "Parc del Laberint d'Horta", location: "Barcelona, Spain" },
+        { src: "./images/places/17.webp", title: "Grand Dome at Golden Hour", location: "Bucharest, Romania" },
+        { src: "./images/places/18.webp", title: "St. Alexander Nevsky Cathedral", location: "Sofia, Bulgaria" },
+        { src: "./images/places/19.webp", title: "Snow-Laden Night", location: "Plovdiv, Bulgaria" },
+        { src: "./images/places/20.webp", title: "Snezhanka Tower in Winter", location: "Pamporovo, Bulgaria" },
+        { src: "./images/places/21.webp", title: "Autumn Forest Tram", location: "Sofia, Bulgaria" },
+        { src: "./images/places/22.webp", title: "Rhodope Stone Houses", location: "Kosovo, Bulgaria" },
+        { src: "./images/places/23.webp", title: "Melnik Sand Pyramids", location: "Melnik, Bulgaria" },
+        { src: "./images/places/24.webp", title: "Fiery Sunset Over the City", location: "Plovdiv, Bulgaria" }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. CLIENTS — EXACT 17 BRANDS, BESPOKE SVG EMBLEMS & DESCRIPTIONS
+         ---------------------------------------------------------------------- */
+      const CLIENTS = [
+        {
+          id: "01-atlantic",
+          brand: "Atlantic",
+          src: "./images/clients/01-atlantic.webp",
+          category: "Horology",
+          desc: "Swiss heritage timepiece photographed outdoors in crisp natural light and authentic surface textures.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Atlantic"><path d="M140 5 L141.7 10.3 L147 12 L141.7 13.7 L140 19 L138.3 13.7 L133 12 L138.3 10.3 Z"/><line x1="135.5" y1="7.5" x2="144.5" y2="16.5" stroke="currentColor" stroke-width="0.7" opacity="0.55"/><line x1="144.5" y1="7.5" x2="135.5" y2="16.5" stroke="currentColor" stroke-width="0.7" opacity="0.55"/><text x="140" y="47" text-anchor="middle" font-family="'Libre Baskerville', Georgia, serif" font-style="italic" font-weight="700" font-size="29" letter-spacing="0.6">Atlantic</text><path d="M84 53.5 Q140 56.5 196 53.5" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.55"/><text x="140" y="67" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.6" letter-spacing="3.2">SWISS MADE &bull; SINCE 1888</text></svg>`
+        },
+        {
+          id: "02-nite",
+          brand: "Nite",
+          src: "./images/clients/02-nite.webp",
+          category: "Horology",
+          desc: "Tritium-illuminated tactical watch framed against rugged natural elements and dusk atmosphere.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Nite"><text x="140" y="46" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="38" letter-spacing="4.5">n&#305;te</text><circle cx="131.5" cy="17.5" r="3.4"/><circle cx="131.5" cy="17.5" r="6.4" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.5"/><rect x="92" y="57.5" width="76" height="2.2" rx="1.1"/><circle cx="177" cy="58.6" r="2.4"/></svg>`
+        },
+        {
+          id: "03-traser",
+          brand: "Traser",
+          src: "./images/clients/03-traser.webp",
+          category: "Horology",
+          desc: "Traser H3 200m / 660ft on the backdrop of a fiery twilight with cool reflections across the watch face.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Traser"><g transform="translate(56, 20)"><rect x="0" y="0" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="8.8" y="4.5" width="3.4" height="12"/><rect x="4.5" y="8.8" width="12" height="3.4"/></g><text x="155" y="42" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="32" letter-spacing="3">traser</text><line x1="56" y1="51.5" x2="224" y2="51.5" stroke="currentColor" stroke-width="0.8" opacity="0.5"/><text x="140" y="65" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="8" letter-spacing="4.2">SWISS H3 WATCHES</text></svg>`
+        },
+        {
+          id: "04-d1-milano",
+          brand: "D1 Milano",
+          src: "./images/clients/04-d1-milano.webp",
+          category: "Horology",
+          desc: "Architectural Italian watch design captured with sharp geometric shadows and clean daylight reflections.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="D1 Milano"><g transform="translate(46, 38)"><polygon points="-8,-15 8,-15 15,-8 15,8 8,15 -8,15 -15,8 -15,-8" fill="none" stroke="currentColor" stroke-width="1.6"/><polygon points="-5.5,-10.5 5.5,-10.5 10.5,-5.5 10.5,5.5 5.5,10.5 -5.5,10.5 -10.5,5.5 -10.5,-5.5" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.6"/></g><text x="160" y="45" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="20" letter-spacing="6">D1 MILANO</text></svg>`
+        },
+        {
+          id: "05-havaan-tuvali",
+          brand: "Havaan Tuvali",
+          src: "./images/clients/05-havaan-tuvali.webp",
+          category: "Horology",
+          desc: "Independent hand-assembled watch story highlighting raw mechanical texture in natural outdoor light.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Havaan Tuvali"><g transform="translate(140, 19)" stroke="currentColor" fill="none"><polygon points="0,-11.5 11.5,0 0,11.5 -11.5,0" stroke-width="1.3"/><line x1="0" y1="0" x2="0" y2="-7" stroke-width="1.3"/><line x1="0" y1="0" x2="5.5" y2="2.5" stroke-width="1.2"/><circle cx="0" cy="0" r="1.5" fill="currentColor" stroke="none"/></g><text x="140" y="54.5" text-anchor="middle" font-family="'Libre Baskerville', Georgia, serif" font-weight="700" font-size="16" letter-spacing="4.2">HAVAAN TUVALI</text><line x1="88" y1="64" x2="192" y2="64" stroke="currentColor" stroke-width="0.75" opacity="0.55"/></svg>`
+        },
+        {
+          id: "06-eone",
+          brand: "Eone",
+          src: "./images/clients/06-eone.webp",
+          category: "Horology",
+          desc: "Tactile Bradley timepiece photographed to emphasize metallic contours, shadows, and minimalist form.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Eone"><g transform="translate(76, 38)"><circle cx="0" cy="0" r="15.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="0" cy="0" r="9.5" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/><line x1="0" y1="-15.5" x2="0" y2="-11" stroke="currentColor" stroke-width="1.6"/><circle cx="15.5" cy="0" r="3.8"/></g><text x="168" y="48" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="400" font-size="33" letter-spacing="6.5">eone</text></svg>`
+        },
+        {
+          id: "07-spinnaker",
+          brand: "Spinnaker",
+          src: "./images/clients/07-spinnaker.webp",
+          category: "Horology",
+          desc: "Maritime dive watch campaign shot on location with real water reflections and coastal light.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Spinnaker"><g transform="translate(140, 20)"><path d="M-2 -14 C12 -9, 16 4, 8 13 C5 4, 2 -4, -2 -14 Z"/><path d="M-5 -11 C-13 -4, -14 5, -7 13 C-6 4, -5 -3, -5 -11 Z" opacity="0.72"/><line x1="-18" y1="15.5" x2="18" y2="15.5" stroke="currentColor" stroke-width="1.1" opacity="0.6"/></g><text x="140" y="60" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="21" letter-spacing="6.5">SPINNAKER</text></svg>`
+        },
+        {
+          id: "08-boldr",
+          brand: "Boldr",
+          src: "./images/clients/08-boldr.webp",
+          category: "Horology",
+          desc: "Field and adventure watch set against raw stone and natural outdoor terrain.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Boldr"><path d="M140 4 L149.5 12.5 L146 12.5 L140 7.4 L134 12.5 L130.5 12.5 Z"/><polygon points="140,10.8 143.6,14.4 140,18 136.4,14.4" opacity="0.82"/><text x="140" y="50" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="30" letter-spacing="8">BOLDR</text><text x="140" y="66.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.8" letter-spacing="5.8">SUPPLY CO.</text></svg>`
+        },
+        {
+          id: "09-lilienthal-berlin",
+          brand: "Lilienthal Berlin",
+          src: "./images/clients/09-lilienthal-berlin.webp",
+          category: "Horology",
+          desc: "Lilienthal Berlin L1 set on a wet, dark surface with water droplets in front of a stone facade, highlighted by an orange accent in the background.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Lilienthal Berlin"><text x="140" y="34" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="21.5" letter-spacing="7.2">LILIENTHAL</text><line x1="50" y1="45" x2="230" y2="45" stroke="currentColor" stroke-width="0.95" opacity="0.6"/><text x="140" y="62.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="400" font-size="11" letter-spacing="9.5">BERLIN</text></svg>`
+        },
+        {
+          id: "10-bjorn-hendal",
+          brand: "Bj\u00f6rn Hendal",
+          src: "./images/clients/10-bjorn-hendal.webp",
+          category: "Horology",
+          desc: "Scandinavian minimalist timepiece styled with soft directional light and warm architectural tones.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Björn Hendal"><path d="M126 19 L129 9 L135 14.5 L140 7 L145 14.5 L151 9 L154 19 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/><line x1="126" y1="22.5" x2="154" y2="22.5" stroke="currentColor" stroke-width="1" opacity="0.7"/><text x="140" y="49" text-anchor="middle" font-family="'Libre Baskerville', Georgia, serif" font-weight="700" font-size="17" letter-spacing="3.6">BJ&Ouml;RN HENDAL</text><text x="140" y="65.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.6" letter-spacing="6.2">WATCHES</text></svg>`
+        },
+        {
+          id: "11-pop-pilot",
+          brand: "Pop-Pilot",
+          src: "./images/clients/11-pop-pilot.webp",
+          category: "Horology",
+          desc: "Aviation-inspired watch photographed outdoors with bold dial contrast and open-sky reflections.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Pop-Pilot"><path d="M98 13 L130 13 L140 6.5 L150 13 L182 13 L172 17 L148 17 L140 13.8 L132 17 L108 17 Z"/><line x1="140" y1="15" x2="140" y2="21.5" stroke="currentColor" stroke-width="1.35"/><text x="140" y="49" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="22.5" letter-spacing="4.8">POP-PILOT</text><text x="140" y="65.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.8" letter-spacing="5.6">HAMBURG</text></svg>`
+        },
+        {
+          id: "12-earth",
+          brand: "EartH",
+          src: "./images/clients/12-earth.webp",
+          category: "Horology",
+          desc: "Organic wood-crafted timepiece framed amidst natural foliage and earthy outdoor textures.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="EartH"><g transform="translate(140, 17.5)" fill="none" stroke="currentColor"><circle cx="0" cy="0" r="11.5" stroke-width="1.25"/><path d="M-4.5 5 C-4.5 -3, 1.5 -7, 6.5 -6.5 C6.5 -0.5, 2.5 5, -4.5 5 Z" stroke-width="1.15"/><line x1="-4.5" y1="5" x2="4" y2="-3.5" stroke-width="0.9"/></g><text x="140" y="59.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="29.5" letter-spacing="4.8">EartH</text></svg>`
+        },
+        {
+          id: "13-sisu",
+          brand: "SISU",
+          src: "./images/clients/13-sisu.webp",
+          category: "Horology",
+          desc: "Bold, heavy-duty mechanical watch captured with dramatic low-angle sunlight and deep shadows.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="SISU"><polygon points="34,34 72,34 67,38 34,38"/><polygon points="44,41 64,41 61,43 44,43" opacity="0.55"/><polygon points="246,34 208,34 213,38 246,38"/><polygon points="236,41 216,41 219,43 236,43" opacity="0.55"/><text x="140" y="50" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="35" letter-spacing="10">SISU</text><line x1="94" y1="14" x2="186" y2="14" stroke="currentColor" stroke-width="1.1" opacity="0.5"/><line x1="94" y1="64" x2="186" y2="64" stroke="currentColor" stroke-width="1.1" opacity="0.5"/></svg>`
+        },
+        {
+          id: "14-dufa",
+          brand: "DuFa",
+          src: "./images/clients/14-dufa.webp",
+          category: "Horology",
+          desc: "Bauhaus-inspired German watchmaking presented through clean lines and balanced natural light.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="DuFa"><text x="140" y="38" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="30" letter-spacing="8.5">DUFA</text><line x1="62" y1="47.5" x2="218" y2="47.5" stroke="currentColor" stroke-width="1" opacity="0.6"/><rect x="62" y="45.5" width="1.4" height="4" opacity="0.7"/><rect x="216.6" y="45.5" width="1.4" height="4" opacity="0.7"/><text x="140" y="64" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.8" letter-spacing="3.8">DEUTSCHE UHRENFABRIK</text></svg>`
+        },
+        {
+          id: "15-havok",
+          brand: "Havok",
+          src: "./images/clients/15-havok.webp",
+          category: "Horology",
+          desc: "Contemporary minimalist watch shot in candid urban light with authentic material contrast.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Havok"><g transform="translate(140, 14)" stroke="currentColor" fill="none"><line x1="-8" y1="-8" x2="-8" y2="8" stroke-width="1.75"/><line x1="8" y1="-8" x2="8" y2="8" stroke-width="1.75"/><line x1="-8" y1="0" x2="8" y2="-3.5" stroke-width="1.45"/></g><text x="140" y="49.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="24" letter-spacing="9">HAVOK</text><text x="140" y="65.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.6" letter-spacing="4.8">ELLIOT HAVOK</text></svg>`
+        },
+        {
+          id: "16-what-watches",
+          brand: "What? Watches",
+          src: "./images/clients/16-what-watches.webp",
+          category: "Horology",
+          desc: "Playful modern watch design documented with crisp daylight clarity and subtle reflections.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="What? Watches"><text x="128" y="44" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="30" letter-spacing="4">WHAT</text><g transform="translate(198, 16)"><path d="M-6 5 C-6 -1, 6 -1, 6 5 C6 10, 0 11, 0 16.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/><circle cx="0" cy="24.5" r="4.2" fill="none" stroke="currentColor" stroke-width="1.65"/><line x1="0" y1="24.5" x2="0" y2="21.8" stroke="currentColor" stroke-width="1.2"/><line x1="0" y1="24.5" x2="2.2" y2="24.5" stroke="currentColor" stroke-width="1.2"/></g><text x="140" y="64.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="8.4" letter-spacing="7.2">WATCHES</text></svg>`
+        },
+        {
+          id: "17-kwiat",
+          brand: "KWIAT",
+          src: "./images/clients/17-kwiat.webp",
+          category: "Eyewear",
+          desc: "Optical eyewear campaign photographed on location using real sun reflections and architectural backdrops.",
+          svg: `<svg viewBox="0 0 280 76" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="KWIAT"><g transform="translate(140, 14)" fill="none" stroke="currentColor"><line x1="-28" y1="-4.5" x2="28" y2="-4.5" stroke-width="1.2"/><path d="M-26 -4.5 L-24 4 C-23 7, -11 7, -8 4 L-5 -2 L5 -2 L8 4 C11 7, 23 7, 24 4 L26 -4.5" stroke-width="1.3"/></g><text x="140" y="48.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="24.5" letter-spacing="11">KWIAT</text><text x="140" y="65" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="7.6" letter-spacing="5.8">EYEWEAR</text></svg>`
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. RENDER PLACES & CLIENTS
+         ---------------------------------------------------------------------- */
+      const placesGrid = document.getElementById("placesGrid");
+      const emblemWall = document.getElementById("emblemWall");
+      const clientsGrid = document.getElementById("clientsGrid");
+
+      function renderPlaces() {
+        placesGrid.innerHTML = "";
+        PLACES.forEach(function (item, idx) {
+          const tile = document.createElement("article");
+          tile.className = "place-tile";
+          tile.setAttribute("tabindex", "0");
+          tile.setAttribute("role", "button");
+          tile.setAttribute("aria-label", item.title + " — " + item.location);
+
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.title + " — " + item.location;
+          img.loading = idx < 6 ? "eager" : "lazy";
+          img.decoding = "async";
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = "https://placehold.co/800x1000/242529/A7CBE3?text=" + encodeURIComponent(item.location);
+          };
+
+          tile.appendChild(img);
+          tile.addEventListener("click", function () { openLightbox(idx); });
+          tile.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+          placesGrid.appendChild(tile);
+        });
+      }
+
+      function renderClients() {
+        emblemWall.innerHTML = "";
+        clientsGrid.innerHTML = "";
+
+        CLIENTS.forEach(function (client, idx) {
+          const anchorId = "client-" + String(idx + 1).padStart(2, "0");
+
+          // 1. Borderless Museum-Style Brand Emblem
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "emblem-btn";
+          btn.setAttribute("aria-label", "Jump to " + client.brand);
+          btn.innerHTML = client.svg;
+          btn.addEventListener("click", function () {
+            const target = document.getElementById(anchorId);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              document.querySelectorAll(".client-card.is-highlighted").forEach(function (el) {
+                el.classList.remove("is-highlighted");
+              });
+              target.classList.add("is-highlighted");
+              clearTimeout(target._hlTimer);
+              target._hlTimer = setTimeout(function () {
+                target.classList.remove("is-highlighted");
+              }, 1600);
+            }
+          });
+          emblemWall.appendChild(btn);
+
+          // 2. Single-Column 4:5 Editorial Brand Card
+          const card = document.createElement("article");
+          card.className = "client-card";
+          card.id = anchorId;
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", client.brand + " case study");
+
+          const media = document.createElement("div");
+          media.className = "client-media";
+          const img = document.createElement("img");
+          img.src = client.src;
+          img.alt = client.brand;
+          img.loading = idx < 4 ? "eager" : "lazy";
+          img.decoding = "async";
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = "https://placehold.co/800x1000/242529/A7CBE3?text=" + encodeURIComponent(client.brand);
+          };
+          media.appendChild(img);
+
+          const caption = document.createElement("div");
+          caption.className = "client-caption";
+          caption.textContent = client.brand;
+
+          const note = document.createElement("p");
+          note.className = "client-editorial-note";
+          note.textContent = client.desc;
+
+          card.appendChild(media);
+          card.appendChild(caption);
+          card.appendChild(note);
+
+          card.addEventListener("click", function () { openCaseModal(idx); });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openCaseModal(idx);
+            }
+          });
+          clientsGrid.appendChild(card);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. NAVIGATION & FULL-SCREEN OVERLAY MENU
+         ---------------------------------------------------------------------- */
+      const menuOverlay = document.getElementById("menuOverlay");
+      const openMenuBtn = document.getElementById("openMenuBtn");
+      const closeMenuBtn = document.getElementById("closeMenuBtn");
+
+      function switchView(target) {
+        document.querySelectorAll(".view-section").forEach(function (sec) {
+          sec.classList.toggle("active", sec.id === "view-" + target);
+        });
+        document.querySelectorAll("[data-nav]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-nav") === target);
+        });
+        menuOverlay.classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchView(btn.getAttribute("data-nav"));
+        });
+      });
+
+      openMenuBtn.addEventListener("click", function () { menuOverlay.classList.add("open"); });
+      closeMenuBtn.addEventListener("click", function () { menuOverlay.classList.remove("open"); });
+
+      /* ----------------------------------------------------------------------
+         5. THEME TOGGLE (DEFAULT: DARK CHARCOAL #1C1D20 / LIGHT #F8F8F7)
+         ---------------------------------------------------------------------- */
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        iconSun.style.display = isDark ? "block" : "none";
+        iconMoon.style.display = isDark ? "none" : "block";
+        try {
+          localStorage.setItem("jordanofff_theme", theme);
+        } catch (e) {}
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      try {
+        const saved = localStorage.getItem("jordanofff_theme");
+        if (saved === "light" || saved === "dark") applyTheme(saved);
+      } catch (e) {}
+
+      /* ----------------------------------------------------------------------
+         6. LIGHTBOX MODAL (PLACES — 92vw x 85vh)
+         ---------------------------------------------------------------------- */
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lbImg");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbLoc = document.getElementById("lbLoc");
+      const lbCounter = document.getElementById("lbCounter");
+      let lbIdx = 0;
+
+      function syncLightbox() {
+        const item = PLACES[lbIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.title + " — " + item.location;
+        lbTitle.textContent = item.title;
+        lbLoc.textContent = "— " + item.location;
+        lbCounter.textContent = String(lbIdx + 1).padStart(2, "0") + " / " + String(PLACES.length).padStart(2, "0");
+      }
+
+      function openLightbox(idx) {
+        lbIdx = idx;
+        syncLightbox();
+        lightboxModal.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove("open");
+      }
+
+      function stepLightbox(delta) {
+        lbIdx = (lbIdx + delta + PLACES.length) % PLACES.length;
+        syncLightbox();
+      }
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lbPrev").addEventListener("click", function () { stepLightbox(-1); });
+      document.getElementById("lbNext").addEventListener("click", function () { stepLightbox(1); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CASE STUDY MODAL (CLIENTS)
+         ---------------------------------------------------------------------- */
+      const caseModal = document.getElementById("caseModal");
+      const csImg = document.getElementById("csImg");
+      const csBrand = document.getElementById("csBrand");
+      const csCategory = document.getElementById("csCategory");
+      const csDesc = document.getElementById("csDesc");
+
+      function openCaseModal(idx) {
+        const client = CLIENTS[idx];
+        csImg.src = client.src;
+        csImg.alt = client.brand;
+        csBrand.textContent = client.brand;
+        csCategory.textContent = client.category;
+        csDesc.textContent = client.desc;
+        caseModal.classList.add("open");
+      }
+
+      function closeCaseModal() {
+        caseModal.classList.remove("open");
+      }
+
+      document.getElementById("csClose").addEventListener("click", closeCaseModal);
+      caseModal.addEventListener("click", function (e) {
+        if (e.target === caseModal) closeCaseModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          menuOverlay.classList.remove("open");
+          closeLightbox();
+          closeCaseModal();
+        } else if (lightboxModal.classList.contains("open")) {
+          if (e.key === "ArrowLeft") stepLightbox(-1);
+          if (e.key === "ArrowRight") stepLightbox(1);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. CONNECT FORM AJAX SUBMISSION (FORMSUBMIT -> ztjmedia@gmail.com)
+         ---------------------------------------------------------------------- */
+      const connectForm = document.getElementById("connectForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const formStatus = document.getElementById("formStatus");
+
+      connectForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        formStatus.classList.remove("visible");
+
+        try {
+          const fd = new FormData(connectForm);
+          const res = await fetch("https://formsubmit.co/ajax/ztjmedia@gmail.com", {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: fd
+          });
+          if (res.ok) {
+            formStatus.textContent = "Thank you — your message has been sent.";
+            formStatus.classList.add("visible");
+            connectForm.reset();
+          } else {
+            formStatus.textContent = "Unable to send right now. Please try again shortly.";
+            formStatus.classList.add("visible");
+          }
+        } catch (err) {
+          formStatus.textContent = "Message queued. Please ensure you are online and try again.";
+          formStatus.classList.add("visible");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         9. INITIALIZE
+         ---------------------------------------------------------------------- */
+      renderPlaces();
+      renderClients();
+    })();
+  </script>
+</body>
+</html>
